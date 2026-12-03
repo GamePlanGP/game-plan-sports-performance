@@ -41,10 +41,6 @@ export const flags = {
   /** True only once the NSF certificate is issued. */
   SHOW_NSF_BADGE: false,
   SHOW_PRO_TESTIMONIALS: false,
-  /** True only after Ryan's documented taste and mix tests (spec v1.1, 6.7b). */
-  SHOW_COMPARISONS: false,
-  /** False shows competitors as "Brand A / Brand B". */
-  NAME_COMPETITORS: false,
 };
 
 /** Clean-label claims. Unconfirmed icons render grayed until set to `true`. */
@@ -469,32 +465,6 @@ export const taste = {
     label: "Mix video: one unedited take, about 10 seconds",
     size: "1080×1350 (4:5) + poster image",
     alt: "A Clarity+ stick mixed into a water bottle",
-  },
-  comparisonLabels: {
-    tasteHeading: "Blind taste test",
-    mixHeading: "Side-by-side mix",
-    mixVideoLabel: "Side-by-side mix video",
-  },
-};
-
-/**
- * Comparison data. Headlines and footnotes are generated from these fields,
- * never written freeform. Shown only when flags.SHOW_COMPARISONS is true.
- */
-export const comparisons = {
-  tasteTest: {
-    testDate: "{{TASTE_TEST_DATE}}",
-    sampleSize: "{{TASTE_SAMPLE_SIZE}}" as Value,
-    results: [
-      { competitor: "{{COMPETITOR_1}}", anonLabel: "Brand A", preferred: "{{TASTE_PREFERRED_1}}" as Value },
-      { competitor: "{{COMPETITOR_2}}", anonLabel: "Brand B", preferred: "{{TASTE_PREFERRED_2}}" as Value },
-    ],
-  },
-  mixTest: {
-    testDate: "{{MIX_TEST_DATE}}",
-    video: "{{MIX_COMPARISON_VIDEO}}",
-    competitors: ["{{COMPETITOR_1}}", "{{COMPETITOR_2}}"],
-    anonLabels: ["Brand A", "Brand B"],
   },
 };
 
