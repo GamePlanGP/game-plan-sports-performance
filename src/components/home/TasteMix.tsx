@@ -1,4 +1,4 @@
-import { LAUNCH_MODE, comparisons, flags, taste } from "@/content/homepage";
+import { comparisons, flags, taste } from "@/content/homepage";
 import { isPlaceholder, toNumber } from "@/lib/home";
 import { Txt } from "./ui/Txt";
 import { Video } from "./ui/Video";
@@ -94,8 +94,9 @@ function Comparisons({ skeleton }: { skeleton: boolean }) {
  * silver hairlines instead of the band's accent rules.
  */
 export function TasteMix() {
-  const skeleton = LAUNCH_MODE !== "live";
-  const showComparisons = flags.SHOW_COMPARISONS || skeleton;
+  // Hidden for launch (Ryan, Dec 3). Flip SHOW_COMPARISONS to bring back the
+  // blind taste test and side-by-side mix video, once the tests are documented.
+  const showComparisons = flags.SHOW_COMPARISONS;
   return (
     <section
       id="taste"
