@@ -675,3 +675,10 @@ Clarity+ is a premium product made without cutting corners on cost. The site sho
 - **Repeat the idea across sections, quietly:** hero subhead (patented ingredient), What's inside (full dose "never trimmed to protect a margin," blend "chosen for quality first"), taste (shown, not claimed), founder's note (cheaper options turned down), quality tiles (cGMP).
 - Guardrails in Section 5 still apply: no superiority claims ("best," "better than") without a documented test, and no cost claims that can't be backed up.
 - **Manufacturing tile (prefilled, DRAFT):** "Made in a facility that follows current Good Manufacturing Practices (cGMP)." Replaces `{{MANUFACTURING_CLAIM}}`; still confirm the wording with the manufacturer.
+
+### 10.1 Resolved placeholders and Ryan's copy calls (Dec 3, 2026)
+- `FLAVORS` → Mixed Berry (launch flavor). With one flavor, the buy box shows "Flavor: Mixed Berry" instead of a selector.
+- `WATER_OZ` → 16–20 oz.
+- `USAGE_TIMING` → "Start drinking about an hour before your tee time, or when you arrive at the course." (DRAFT)
+- `USAGE_FREQUENCY_GUIDANCE` → "About an hour before your tee time. Some customers take another stick at the turn. Daily use also provides additional cognitive benefits.*" (DRAFT; asterisk ties to the FDA disclaimer.)
+- Ryan's decisions (these win over Sections 5, 9.1 and 10, and show as `check:claims` warnings): buy-box subline "Ultimate Cognitive Performance + Electrolyte drink"; electrolyte heading "Great tasting hydration"; first-tee moment uses "calm, collected, and clear headed."

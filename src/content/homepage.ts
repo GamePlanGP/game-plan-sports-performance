@@ -123,7 +123,7 @@ export const offer = {
   defaultOption: "{{DEFAULT_PURCHASE_OPTION}}" as string,
   /** Preselected while `defaultOption` is still a placeholder. */
   fallbackOption: "subscription" as PurchaseOptionId,
-  flavors: "{{FLAVORS}}" as string | string[],
+  flavors: ["Mixed Berry"] as string | string[],
 };
 
 /* -------------------------------------------------------------------------- */
@@ -307,7 +307,7 @@ export const moments = {
       eyebrow: "Hole 1 · Tee box",
       title: "The first tee.",
       body: {
-        text: "Everyone's watching. Pick your target, trust your swing, and let it go.",
+        text: "Everyone's watching. You are calm, collected, and clear headed. No 1st tee jitters. Easily pick your target, trust your swing, and let it go.",
         draft: true,
       } as Copy,
       tag: "Supports cognitive control*",
@@ -329,7 +329,7 @@ export const moments = {
     {
       icon: "hole",
       eyebrow: "Hole 17 · 3 ft",
-      title: "That 3-footer on 17 for birdie.",
+      title: "That 3-footer on 17 for birdie?",
       body: {
         text: "See the line clearly, trust the read and make your confident stroke.",
         draft: true,
@@ -341,7 +341,7 @@ export const moments = {
 
 export const buy = {
   title: "Clarity+",
-  subline: { text: "Decision-making drink mix for golfers.", draft: true } as Copy,
+  subline: { text: "Ultimate Cognitive Performance + Electrolyte drink", draft: true } as Copy,
   /**
    * Mock-ups in a square frame. The stick shots are 16:9 originals, so
    * `position` is the CSS object-position that keeps the product in the crop.
@@ -376,11 +376,11 @@ export const buy = {
 export const how = {
   heading: { text: "Mix it. Drink it. Play.", draft: true } as Copy,
   steps: [
-    { title: "Mix.", body: { text: "One stick in {{WATER_OZ}} oz of water." } as Copy },
+    { title: "Mix.", body: { text: "One stick in 16–20 oz of water." } as Copy },
     {
       title: "Drink.",
       /** Usage story in progress (Ryan, Nov 4): likely one stick on arrival, a second at the turn if needed. */
-      body: { text: "{{USAGE_TIMING}}" } as Copy,
+      body: { text: "Start drinking about an hour before your tee time, or when you arrive at the course.", draft: true } as Copy,
     },
     { title: "Play.", body: { text: "Commit to every shot.", draft: true } as Copy },
   ],
@@ -392,7 +392,10 @@ export const how = {
       dependsOn: ["{{CONFIRM_NON_STIMULANT}}"],
     } as Copy,
   },
-  usageNote: "{{USAGE_FREQUENCY_GUIDANCE}}",
+  usageNote: {
+    text: "About an hour before your tee time. Some customers take another stick at the turn. Daily use also provides additional cognitive benefits.*",
+    draft: true,
+  } as Copy,
 };
 
 export const inside = {
@@ -403,7 +406,7 @@ export const inside = {
     label: "Annotated stick",
   },
   heading: { text: "CognatiQ® earned its place. So we built around it.", draft: true } as Copy,
-  subline: { text: `That could have been enough. We kept going: our own ${focusBlend.name}, and only the electrolytes a round calls for.`, draft: true } as Copy,
+  subline: { text: `That could have been enough, but not for us. We kept going: our own ${focusBlend.name}, and only the electrolytes a round calls for.`, draft: true } as Copy,
   proof: {
     tier: "The proof",
     name: "CognatiQ®",
@@ -422,9 +425,9 @@ export const inside = {
   },
   plus: {
     tier: "The +",
-    heading: { text: "Dosed with restraint.", draft: true } as Copy,
+    heading: { text: "Great tasting hydration", draft: true } as Copy,
     body: {
-      text: "A measured electrolyte base. Enough to matter. No salt bomb. No megadoses.",
+      text: "The Game Plan electrolyte mix with the exact mixture needed. No salt bomb. No megadoses.",
       draft: true,
     } as Copy,
     columns: ["Electrolyte", "Amount", "% Daily Value"],
@@ -457,7 +460,7 @@ export const taste = {
   heading: { text: "Made to be finished.", draft: true } as Copy,
   subline: { text: "Clean and not too sweet. Mixes in seconds, with nothing left at the bottom of the bottle.", draft: true } as Copy,
   sensory: [
-    { label: "Flavor", value: "{{FLAVORS}}" },
+    { label: "Flavor", value: "Mixed Berry" },
     { label: "Color", value: "{{SENSORY_COLOR}}" },
     { label: "Aroma", value: "{{SENSORY_AROMA}}" },
     { label: "Sweetness", value: "{{SUGAR_G}}g sugar · sweetened with {{SWEETENER}}" },
