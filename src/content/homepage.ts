@@ -461,9 +461,7 @@ export const taste = {
   subline: { text: "Clean and not too sweet. Mixes in seconds, with nothing left at the bottom of the bottle.", draft: true } as Copy,
   sensory: [
     { label: "Flavor", value: "Mixed Berry" },
-    { label: "Color", value: "{{SENSORY_COLOR}}" },
-    { label: "Aroma", value: "{{SENSORY_AROMA}}" },
-    { label: "Sweetness", value: "{{SUGAR_G}}g sugar · sweetened with {{SWEETENER}}" },
+    { label: "Sweetness", value: "0g sugar · lightly sweetened with Stevia Leaf Extract" },
   ],
   video: {
     src: "{{MIX_VIDEO}}",
