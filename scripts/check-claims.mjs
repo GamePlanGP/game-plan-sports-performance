@@ -16,7 +16,12 @@ const FAIL = [
   "cognitive decline", "orders of magnitude", "next-level", "next level", "amplif", "synerg",
   "lower your handicap", "lower scores", "better scores", "best on the market", "clinically proven",
 ];
-const WARN = ["hydrat", "calm", "certified", "better than", "#1"];
+// "premium" and its cousins: the brand's quality should be shown through
+// specific choices (dose, testing, manufacturing), not announced.
+const WARN = [
+  "hydrat", "calm", "certified", "better than", "#1",
+  "premium", "ultra", "luxury", "finest", "highest quality", "purest", "ultimate",
+];
 
 const lines = readFileSync(file, "utf8").split("\n");
 const hits = { FAIL: [], WARN: [] };

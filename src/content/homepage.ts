@@ -41,10 +41,6 @@ export const flags = {
   /** True only once the NSF certificate is issued. */
   SHOW_NSF_BADGE: false,
   SHOW_PRO_TESTIMONIALS: false,
-  /** True only after Ryan's documented taste and mix tests (spec v1.1, 6.7b). */
-  SHOW_COMPARISONS: false,
-  /** False shows competitors as "Brand A / Brand B". */
-  NAME_COMPETITORS: false,
 };
 
 /** Clean-label claims. Unconfirmed icons render grayed until set to `true`. */
@@ -123,7 +119,7 @@ export const offer = {
   defaultOption: "{{DEFAULT_PURCHASE_OPTION}}" as string,
   /** Preselected while `defaultOption` is still a placeholder. */
   fallbackOption: "subscription" as PurchaseOptionId,
-  flavors: "{{FLAVORS}}" as string | string[],
+  flavors: ["Mixed Berry"] as string | string[],
 };
 
 /* -------------------------------------------------------------------------- */
@@ -282,7 +278,7 @@ export const hero = {
     draft: true,
   } as Copy,
   subhead: {
-    text: `Built on the full clinical 200mg dose of CognatiQ®, plus our proprietary ${focusBlend.name} with a measured electrolyte foundation.`,
+    text: `Built on the full 200mg clinical dose of CognatiQ®, a patented whole coffee fruit extract. Finished with our proprietary ${focusBlend.name} and a measured electrolyte base.`,
     draft: true,
     dependsOn: ["{{CONFIRM_DOSE_200MG}}", "{{CONFIRM_NON_STIMULANT}}"],
   } as Copy,
@@ -307,7 +303,7 @@ export const moments = {
       eyebrow: "Hole 1 · Tee box",
       title: "The first tee.",
       body: {
-        text: "Everyone's watching, but you are calm and focused without any jitters. Execute your confident swing.",
+        text: "Everyone's watching. You are calm, collected, and clear headed. No 1st tee jitters. Easily pick your target, trust your swing, and let it go.",
         draft: true,
       } as Copy,
       tag: "Supports cognitive control*",
@@ -329,7 +325,7 @@ export const moments = {
     {
       icon: "hole",
       eyebrow: "Hole 17 · 3 ft",
-      title: "That 3-footer on 17 for birdie.",
+      title: "That 3-footer on 17 for birdie?",
       body: {
         text: "See the line clearly, trust the read and make your confident stroke.",
         draft: true,
@@ -341,7 +337,7 @@ export const moments = {
 
 export const buy = {
   title: "Clarity+",
-  subline: { text: "Decision-making drink mix for golfers.", draft: true } as Copy,
+  subline: { text: "Ultimate Cognitive Performance + Electrolyte drink", draft: true } as Copy,
   /**
    * Mock-ups in a square frame. The stick shots are 16:9 originals, so
    * `position` is the CSS object-position that keeps the product in the crop.
@@ -376,11 +372,11 @@ export const buy = {
 export const how = {
   heading: { text: "Mix it. Drink it. Play.", draft: true } as Copy,
   steps: [
-    { title: "Mix.", body: { text: "One stick in {{WATER_OZ}} oz of water." } as Copy },
+    { title: "Mix.", body: { text: "One stick in 16–20 oz of water." } as Copy },
     {
       title: "Drink.",
       /** Usage story in progress (Ryan, Nov 4): likely one stick on arrival, a second at the turn if needed. */
-      body: { text: "{{USAGE_TIMING}}" } as Copy,
+      body: { text: "Start drinking about an hour before your tee time, or when you arrive at the course.", draft: true } as Copy,
     },
     { title: "Play.", body: { text: "Commit to every shot.", draft: true } as Copy },
   ],
@@ -392,7 +388,10 @@ export const how = {
       dependsOn: ["{{CONFIRM_NON_STIMULANT}}"],
     } as Copy,
   },
-  usageNote: "{{USAGE_FREQUENCY_GUIDANCE}}",
+  usageNote: {
+    text: "About an hour before your tee time. Some customers take another stick at the turn. Daily use also provides additional cognitive benefits.*",
+    draft: true,
+  } as Copy,
 };
 
 export const inside = {
@@ -403,28 +402,28 @@ export const inside = {
     label: "Annotated stick",
   },
   heading: { text: "CognatiQ® earned its place. So we built around it.", draft: true } as Copy,
-  subline: { text: "Our own proprietary Game Plan Focus Blend and just enough electrolytes take this to the next level.", draft: true } as Copy,
+  subline: { text: `That could have been enough, but not for us. We kept going: our own ${focusBlend.name}, and only the electrolytes a round calls for.`, draft: true } as Copy,
   proof: {
     tier: "The proof",
     name: "CognatiQ®",
     kind: "Whole coffee fruit extract",
     dose: "200mg",
     body: {
-      text: "The full clinically studied dose. Disclosed. Never shorted to make room for anything else.",
+      text: "The full clinically studied dose. Disclosed on the label. Never trimmed to protect a margin.",
       draft: true,
     } as Copy,
   },
   playbook: {
     tier: "The playbook",
-    pull: { text: "You don't publish the details to your game plan, neither do we.", draft: true } as Copy,
-    body: { text: "Our own formula, built to provide exactly what you need when you need it.", draft: true } as Copy,
+    pull: { text: "Every playbook has pages you keep to yourself.", draft: true } as Copy,
+    body: { text: "Our own formula. Every ingredient chosen for quality first, then built to provide exactly what you need when you need it.", draft: true } as Copy,
     totalLabel: "Total blend weight",
   },
   plus: {
     tier: "The +",
-    heading: { text: "Dosed with restraint.", draft: true } as Copy,
+    heading: { text: "Great tasting hydration", draft: true } as Copy,
     body: {
-      text: "A measured electrolyte base. Enough to matter. No salt bomb. No megadoses.",
+      text: "The Game Plan electrolyte mix with the exact mixture needed. No salt bomb. No megadoses.",
       draft: true,
     } as Copy,
     columns: ["Electrolyte", "Amount", "% Daily Value"],
@@ -454,13 +453,11 @@ export const inside = {
 };
 
 export const taste = {
-  heading: { text: "Premium you can taste.", draft: true } as Copy,
-  subline: { text: "Not too sweet. Mixes in seconds.", draft: true } as Copy,
+  heading: { text: "Made to be finished.", draft: true } as Copy,
+  subline: { text: "Clean and not too sweet. Mixes in seconds, with nothing left at the bottom of the bottle.", draft: true } as Copy,
   sensory: [
-    { label: "Flavor", value: "{{FLAVORS}}" },
-    { label: "Color", value: "{{SENSORY_COLOR}}" },
-    { label: "Aroma", value: "{{SENSORY_AROMA}}" },
-    { label: "Sweetness", value: "{{SUGAR_G}}g sugar · sweetened with {{SWEETENER}}" },
+    { label: "Flavor", value: "Mixed Berry" },
+    { label: "Sweetness", value: "0g sugar · lightly sweetened with Stevia Leaf Extract" },
   ],
   video: {
     src: "{{MIX_VIDEO}}",
@@ -468,32 +465,6 @@ export const taste = {
     label: "Mix video: one unedited take, about 10 seconds",
     size: "1080×1350 (4:5) + poster image",
     alt: "A Clarity+ stick mixed into a water bottle",
-  },
-  comparisonLabels: {
-    tasteHeading: "Blind taste test",
-    mixHeading: "Side-by-side mix",
-    mixVideoLabel: "Side-by-side mix video",
-  },
-};
-
-/**
- * Comparison data. Headlines and footnotes are generated from these fields,
- * never written freeform. Shown only when flags.SHOW_COMPARISONS is true.
- */
-export const comparisons = {
-  tasteTest: {
-    testDate: "{{TASTE_TEST_DATE}}",
-    sampleSize: "{{TASTE_SAMPLE_SIZE}}" as Value,
-    results: [
-      { competitor: "{{COMPETITOR_1}}", anonLabel: "Brand A", preferred: "{{TASTE_PREFERRED_1}}" as Value },
-      { competitor: "{{COMPETITOR_2}}", anonLabel: "Brand B", preferred: "{{TASTE_PREFERRED_2}}" as Value },
-    ],
-  },
-  mixTest: {
-    testDate: "{{MIX_TEST_DATE}}",
-    video: "{{MIX_COMPARISON_VIDEO}}",
-    competitors: ["{{COMPETITOR_1}}", "{{COMPETITOR_2}}"],
-    anonLabels: ["Brand A", "Brand B"],
   },
 };
 
@@ -511,6 +482,7 @@ export const founder = {
       "Golfers spend thousands on clubs, lessons, and range balls. Then they lose strokes standing over the ball — second-guessing the club, the line, the shot.",
       "I wanted something built for decision-making under pressure. Not caffeine. Not a guess. A clinically studied ingredient at its full studied dose.",
       `That could have been enough. I kept going: our own ${focusBlend.name}, and a measured electrolyte base.`,
+      "Every time a cheaper option came up — a smaller dose, a lesser ingredient, skipping independent testing — the answer was no. It costs more to make it this way. I'd rather spend on what's in the stick than on what's printed on the bag.",
       "That's Clarity+. Try it for your next few rounds. If it's not for you, I'll make it right.",
     ],
   },
@@ -532,7 +504,7 @@ export const quality = {
   heading: { text: "Quality you can check.", draft: true } as Copy,
   tiles: [
     { id: "tested", icon: "flask", title: "Third-party tested", detail: "{{TESTING_DETAILS}}" },
-    { id: "manufacturing", icon: "factory", title: "Manufacturing standard", detail: "{{MANUFACTURING_CLAIM}}" },
+    { id: "manufacturing", icon: "factory", title: "Manufacturing standard", detail: "Made in a facility that follows current Good Manufacturing Practices (cGMP)." },
     { id: "competition", icon: "flag", title: "Competition safe", detail: "{{COMPETITION_SAFE_STATEMENT}}" },
   ] as const,
   coa: { label: "Certificate of Analysis", href: "{{COA_URL}}" },
@@ -696,7 +668,7 @@ export const footer = {
  * asterisks in the snippet). Title ~60 chars max, description ~155.
  */
 export const seo = {
-  title: { text: "Clarity+ | Ultimate Cognitive Drink Mix", draft: true } as Copy,
+  title: { text: "Clarity+ | Decision-Making Drink Mix for Golfers", draft: true } as Copy,
   description: {
     text: "A non-stimulant drink mix for golfers, built around a clinically studied 200mg dose of CognatiQ®.",
     draft: true,
@@ -741,17 +713,11 @@ export const science = {
       text: "CognatiQ® increases BDNF, a key neuroprotein that supports the protection, growth, and connections of brain cells.*",
       draft: true,
     } as Copy,
-    image: {
-      src: "{{COGNATIQ_IMAGE}}",
-      alt: "Coffee fruit, the source of CognatiQ®",
-      label: "Coffee fruit / ingredient photo",
-      size: "1200×900",
-    },
   },
   results: {
-    heading: { text: "Backed by a clinical study. Not a hunch.", draft: true } as Copy,
+    heading: { text: "Backed by a clinical study.", draft: true } as Copy,
     subline: {
-      text: "Five published clinical studies on CognatiQ®. Here's what the latest one showed.",
+      text: "Five published clinical studies on CognatiQ®.",
       draft: true,
     } as Copy,
     decisiveness: {
@@ -797,19 +763,6 @@ export const science = {
       draft: true,
     } as Copy,
     studyLink: { label: "Read the study", href: "{{STUDY_URL}}" },
-  },
-  studies: {
-    heading: { text: "Published clinical studies.", draft: true } as Copy,
-    intro: "{{COGNATIQ_STUDIES_INTRO}}",
-    /** One card per published study (spec: 5). Fields stay placeholders until supplied. */
-    fields: ["Title", "Year · Journal", "Design", "Participants", "Dose", "Key finding", "Citation"],
-    items: [
-      "{{COGNATIQ_STUDY_1}}",
-      "{{COGNATIQ_STUDY_2}}",
-      "{{COGNATIQ_STUDY_3}}",
-      "{{COGNATIQ_STUDY_4}}",
-      "{{COGNATIQ_STUDY_5}}",
-    ],
   },
   dose: {
     heading: { text: "Why 200mg.", draft: true } as Copy,

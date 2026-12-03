@@ -127,7 +127,14 @@ function Flavors() {
       </p>
     );
   }
-  if (f.length <= 1) return null;
+  if (f.length === 0) return null;
+  if (f.length === 1) {
+    return (
+      <p className="mt-5 text-[0.7rem] font-semibold tracking-[0.16em] uppercase">
+        Flavor: {f[0]}
+      </p>
+    );
+  }
   return (
     <div className="mt-5">
       <label htmlFor="hp-flavor" className="text-[0.7rem] font-semibold tracking-[0.16em] uppercase">

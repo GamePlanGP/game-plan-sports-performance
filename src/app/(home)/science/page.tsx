@@ -4,8 +4,6 @@ import { DecisivenessChart, ImpulseChart } from "@/components/home/ProofCharts";
 import { TextLink } from "@/components/home/ui/TextLink";
 import { Section, SectionHeading, Eyebrow, AccentBar } from "@/components/home/ui/Section";
 import { Txt } from "@/components/home/ui/Txt";
-import { Media } from "@/components/home/ui/Media";
-import { Placeholder } from "@/components/home/ui/Placeholder";
 import { LaunchCta } from "@/components/home/ui/LaunchCta";
 
 export const metadata: Metadata = {
@@ -28,7 +26,7 @@ function Block({ label, value }: { label: string; value: string | Copy }) {
 }
 
 export default function SciencePage() {
-  const { intro, ingredient, results, studies, dose } = science;
+  const { intro, ingredient, results, dose } = science;
   return (
     <>
       <Section tone="white" pad="pt-12 pb-16 md:py-24" labelledBy="science-heading">
@@ -82,48 +80,18 @@ export default function SciencePage() {
       </Section>
 
       <Section tone="white" labelledBy="ingredient-heading">
-        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <SectionHeading id="ingredient-heading" heading={ingredient.heading} />
-            <div className="mt-8 space-y-6">
-              <Block label="Overview" value={ingredient.overview} />
-              <Block label="Where it comes from" value={ingredient.source} />
-              <Block label="How it works" value={ingredient.mechanism} />
-            </div>
+        <div className="max-w-3xl">
+          <SectionHeading id="ingredient-heading" heading={ingredient.heading} />
+          <div className="mt-8 space-y-6">
+            <Block label="Overview" value={ingredient.overview} />
+            <Block label="Where it comes from" value={ingredient.source} />
+            <Block label="How it works" value={ingredient.mechanism} />
           </div>
-          <Media {...ingredient.image} ratio="4 / 3" />
         </div>
       </Section>
 
 
-      <Section tone="tint" labelledBy="studies-heading">
-        <SectionHeading id="studies-heading" heading={studies.heading} className="max-w-2xl" />
-        <p className="mt-5 max-w-2xl leading-relaxed">
-          <Txt v={studies.intro} />
-        </p>
-        <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {studies.items.map((id, i) => (
-            <li key={id} className="rounded-hp border border-hp-line bg-hp-white p-6">
-              <div className="flex items-center justify-between gap-3">
-                <p className="font-display text-3xl leading-none font-medium [font-variant-numeric:lining-nums]">
-                  Study {i + 1}
-                </p>
-                <Placeholder id={id} />
-              </div>
-              <dl className="mt-5 space-y-3">
-                {studies.fields.map((field) => (
-                  <div key={field} className="border-t border-hp-line pt-3">
-                    <dt className="text-[0.62rem] font-semibold tracking-[0.16em] text-hp-ink-soft uppercase">{field}</dt>
-                    <dd className="mt-2 h-2.5 w-3/4 rounded-hp bg-hp-tint-2" aria-hidden="true" />
-                  </div>
-                ))}
-              </dl>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="white" labelledBy="dose-heading">
+      <Section tone="tint" labelledBy="dose-heading">
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <SectionHeading id="dose-heading" heading={dose.heading} />
           <div className="space-y-4 leading-relaxed">
