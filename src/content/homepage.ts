@@ -282,7 +282,7 @@ export const hero = {
     draft: true,
   } as Copy,
   subhead: {
-    text: `Built on the full clinical 200mg dose of CognatiQ®, plus our proprietary ${focusBlend.name} with a measured electrolyte foundation.`,
+    text: `Built on the full 200mg clinical dose of CognatiQ®, a patented whole coffee fruit extract. Finished with our proprietary ${focusBlend.name} and a measured electrolyte base.`,
     draft: true,
     dependsOn: ["{{CONFIRM_DOSE_200MG}}", "{{CONFIRM_NON_STIMULANT}}"],
   } as Copy,
@@ -307,7 +307,7 @@ export const moments = {
       eyebrow: "Hole 1 · Tee box",
       title: "The first tee.",
       body: {
-        text: "Everyone's watching, but you are calm and focused without any jitters. Execute your confident swing.",
+        text: "Everyone's watching. Pick your target, trust your swing, and let it go.",
         draft: true,
       } as Copy,
       tag: "Supports cognitive control*",
@@ -403,21 +403,21 @@ export const inside = {
     label: "Annotated stick",
   },
   heading: { text: "CognatiQ® earned its place. So we built around it.", draft: true } as Copy,
-  subline: { text: "Our own proprietary Game Plan Focus Blend and just enough electrolytes take this to the next level.", draft: true } as Copy,
+  subline: { text: `That could have been enough. We kept going: our own ${focusBlend.name}, and only the electrolytes a round calls for.`, draft: true } as Copy,
   proof: {
     tier: "The proof",
     name: "CognatiQ®",
     kind: "Whole coffee fruit extract",
     dose: "200mg",
     body: {
-      text: "The full clinically studied dose. Disclosed. Never shorted to make room for anything else.",
+      text: "The full clinically studied dose. Disclosed on the label. Never trimmed to protect a margin.",
       draft: true,
     } as Copy,
   },
   playbook: {
     tier: "The playbook",
-    pull: { text: "You don't publish the details to your game plan, neither do we.", draft: true } as Copy,
-    body: { text: "Our own formula, built to provide exactly what you need when you need it.", draft: true } as Copy,
+    pull: { text: "Every playbook has pages you keep to yourself.", draft: true } as Copy,
+    body: { text: "Our own formula. Every ingredient chosen for quality first, then built to provide exactly what you need when you need it.", draft: true } as Copy,
     totalLabel: "Total blend weight",
   },
   plus: {
@@ -454,8 +454,8 @@ export const inside = {
 };
 
 export const taste = {
-  heading: { text: "Premium you can taste.", draft: true } as Copy,
-  subline: { text: "Not too sweet. Mixes in seconds.", draft: true } as Copy,
+  heading: { text: "Made to be finished.", draft: true } as Copy,
+  subline: { text: "Clean and not too sweet. Mixes in seconds, with nothing left at the bottom of the bottle.", draft: true } as Copy,
   sensory: [
     { label: "Flavor", value: "{{FLAVORS}}" },
     { label: "Color", value: "{{SENSORY_COLOR}}" },
@@ -511,6 +511,7 @@ export const founder = {
       "Golfers spend thousands on clubs, lessons, and range balls. Then they lose strokes standing over the ball — second-guessing the club, the line, the shot.",
       "I wanted something built for decision-making under pressure. Not caffeine. Not a guess. A clinically studied ingredient at its full studied dose.",
       `That could have been enough. I kept going: our own ${focusBlend.name}, and a measured electrolyte base.`,
+      "Every time a cheaper option came up — a smaller dose, a lesser ingredient, skipping independent testing — the answer was no. It costs more to make it this way. I'd rather spend on what's in the stick than on what's printed on the bag.",
       "That's Clarity+. Try it for your next few rounds. If it's not for you, I'll make it right.",
     ],
   },
@@ -532,7 +533,7 @@ export const quality = {
   heading: { text: "Quality you can check.", draft: true } as Copy,
   tiles: [
     { id: "tested", icon: "flask", title: "Third-party tested", detail: "{{TESTING_DETAILS}}" },
-    { id: "manufacturing", icon: "factory", title: "Manufacturing standard", detail: "{{MANUFACTURING_CLAIM}}" },
+    { id: "manufacturing", icon: "factory", title: "Manufacturing standard", detail: "Made in a facility that follows current Good Manufacturing Practices (cGMP)." },
     { id: "competition", icon: "flag", title: "Competition safe", detail: "{{COMPETITION_SAFE_STATEMENT}}" },
   ] as const,
   coa: { label: "Certificate of Analysis", href: "{{COA_URL}}" },
@@ -696,7 +697,7 @@ export const footer = {
  * asterisks in the snippet). Title ~60 chars max, description ~155.
  */
 export const seo = {
-  title: { text: "Clarity+ | Ultimate Cognitive Drink Mix", draft: true } as Copy,
+  title: { text: "Clarity+ | Decision-Making Drink Mix for Golfers", draft: true } as Copy,
   description: {
     text: "A non-stimulant drink mix for golfers, built around a clinically studied 200mg dose of CognatiQ®.",
     draft: true,

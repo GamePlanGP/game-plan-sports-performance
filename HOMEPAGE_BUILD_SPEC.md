@@ -664,3 +664,14 @@ Real photos, final copy approved, FutureCeuticals sign-off, `check:placeholders`
 | `NSF_MARK_ATTRIBUTION` | NSF's required trademark/attribution line for the mark | NSF section | At certification |
 
 **Now prefilled (still DRAFT):** `STUDY_CITATION`, `CONFIRM_TRADEMARK_LINE` (FutureCeuticals' sheet wording).
+
+## 10. Brand voice: premium, implied (Dec 3, 2026)
+
+Clarity+ is a premium product made without cutting corners on cost. The site shows that through specific choices and never announces it.
+
+- **Show the cost, don't claim it.** Name the decisions that cost money: the full 200mg clinical dose of CognatiQ® (patented), Focus Blend ingredients chosen for quality first, NSF Certified for Sport® testing (only once `SHOW_NSF_BADGE` is true), and cGMP manufacturing.
+- **Avoid luxury adjectives.** "Premium," "ultra," "luxury," "finest," "highest quality," "purest" and "ultimate" are warnings in `npm run check:claims`. Use them only when a specific fact can't carry the point.
+- **Calm, sure voice.** Short sentences. No hype, no exclamation points, no "next level." Discounts are a quiet detail, never the lead.
+- **Repeat the idea across sections, quietly:** hero subhead (patented ingredient), What's inside (full dose "never trimmed to protect a margin," blend "chosen for quality first"), taste (shown, not claimed), founder's note (cheaper options turned down), quality tiles (cGMP).
+- Guardrails in Section 5 still apply: no superiority claims ("best," "better than") without a documented test, and no cost claims that can't be backed up.
+- **Manufacturing tile (prefilled, DRAFT):** "Made in a facility that follows current Good Manufacturing Practices (cGMP)." Replaces `{{MANUFACTURING_CLAIM}}`; still confirm the wording with the manufacturer.
