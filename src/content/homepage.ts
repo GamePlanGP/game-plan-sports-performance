@@ -745,17 +745,11 @@ export const science = {
       text: "CognatiQ® increases BDNF, a key neuroprotein that supports the protection, growth, and connections of brain cells.*",
       draft: true,
     } as Copy,
-    image: {
-      src: "{{COGNATIQ_IMAGE}}",
-      alt: "Coffee fruit, the source of CognatiQ®",
-      label: "Coffee fruit / ingredient photo",
-      size: "1200×900",
-    },
   },
   results: {
-    heading: { text: "Backed by a clinical study. Not a hunch.", draft: true } as Copy,
+    heading: { text: "Backed by a clinical study.", draft: true } as Copy,
     subline: {
-      text: "Five published clinical studies on CognatiQ®. Here's what the latest one showed.",
+      text: "Five published clinical studies on CognatiQ®.",
       draft: true,
     } as Copy,
     decisiveness: {
@@ -801,19 +795,6 @@ export const science = {
       draft: true,
     } as Copy,
     studyLink: { label: "Read the study", href: "{{STUDY_URL}}" },
-  },
-  studies: {
-    heading: { text: "Published clinical studies.", draft: true } as Copy,
-    intro: "{{COGNATIQ_STUDIES_INTRO}}",
-    /** One card per published study (spec: 5). Fields stay placeholders until supplied. */
-    fields: ["Title", "Year · Journal", "Design", "Participants", "Dose", "Key finding", "Citation"],
-    items: [
-      "{{COGNATIQ_STUDY_1}}",
-      "{{COGNATIQ_STUDY_2}}",
-      "{{COGNATIQ_STUDY_3}}",
-      "{{COGNATIQ_STUDY_4}}",
-      "{{COGNATIQ_STUDY_5}}",
-    ],
   },
   dose: {
     heading: { text: "Why 200mg.", draft: true } as Copy,
